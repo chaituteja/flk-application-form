@@ -33,6 +33,23 @@ export default function Form() {
     setApplicants((prev) => [...prev, createApplicant(false)]);
   }
 
+  function handleRemoveApplicant(index: number) {
+    setApplicants((prev) => {
+      if (prev.length === 1) return prev;
+      const removedApplicant = prev[index];
+      const remainingApplicants = prev.filter((_, i) => i !== index);
+
+      if (removedApplicant.isPrimary) {
+        remainingApplicants[0] = {
+          ...remainingApplicants[0],
+          isPrimary: true,
+        };
+      }
+
+      return remainingApplicants;
+    });
+  }
+
   return (
     <form onSubmit={handleSubmit}>
       {applicants.map((applicant, index) => (
@@ -41,12 +58,11 @@ export default function Form() {
           applicant={applicant}
           index={index}
           onChange={handleChange}
+          onRemove={handleRemoveApplicant}
+          canRemove={applicants.length > 1}
         />
       ))}
 
-      <Button variant="primary" type="button" onClick={handleAddApplicant}>
-        Add Applicant
-      </Button>
       <Button variant="primary" type="button" onClick={handleAddApplicant}>
         Add Applicant
       </Button>

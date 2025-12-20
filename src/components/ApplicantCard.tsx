@@ -1,4 +1,5 @@
 import type { Applicant } from "../types/types";
+import Button from "./Button";
 import FormInput from "./FormInput";
 import styled from "styled-components";
 
@@ -6,6 +7,8 @@ type ApplicantCardProps = {
   applicant: Applicant;
   index: number;
   onChange: (index: number, field: keyof Applicant, value: string) => void;
+  onRemove: (index: number) => void;
+  canRemove: boolean;
 };
 
 const ApplicantCardContainer = styled.div`
@@ -23,6 +26,8 @@ export default function ApplicantCard({
   applicant,
   index,
   onChange,
+  onRemove,
+  canRemove,
 }: ApplicantCardProps) {
   return (
     <ApplicantCardContainer>
@@ -57,6 +62,11 @@ export default function ApplicantCard({
           placeholder="Enter Email"
         />
       </ApplicantCardContent>
+      {canRemove && (
+        <Button variant="primary" type="button" onClick={() => onRemove(index)}>
+          Remove Applicant
+        </Button>
+      )}
     </ApplicantCardContainer>
   );
 }
