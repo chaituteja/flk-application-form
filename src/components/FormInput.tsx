@@ -1,0 +1,60 @@
+import styled from "styled-components";
+
+interface FormInputProps {
+  label: string;
+  name: string;
+  type?: string;
+  value: string;
+  error?: string;
+  placeholder?: string;
+  onChange: (value: string) => void;
+}
+
+const Container = styled.div`
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  flex-direction: column;
+`;
+
+const Input = styled.input`
+  display: block;
+  border: 1px solid gray;
+  border-radius: 4px;
+  height: 28px;
+  font-size: 1rem;
+  padding-left: 10px;
+  outline: none;
+`;
+
+const Label = styled.label`
+  display: inline-block;
+  margin-bottom: 5px;
+  text-align: left;
+  font-weight: 500;
+`;
+
+export default function FormInput({
+  label,
+  name,
+  type = "text",
+  value,
+  onChange,
+  error,
+  placeholder,
+}: FormInputProps) {
+  return (
+    <Container>
+      <Label htmlFor={name}>{label}</Label>
+      <Input
+        id={name}
+        name={name}
+        type={type}
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        placeholder={placeholder}
+      />
+      {error && <p>{error}</p>}
+    </Container>
+  );
+}
