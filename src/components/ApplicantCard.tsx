@@ -8,6 +8,7 @@ type ApplicantCardProps = {
   index: number;
   onChange: (index: number, field: keyof Applicant, value: string) => void;
   onRemove: (index: number) => void;
+  onSetPrimary: (index: number) => void;
   canRemove: boolean;
 };
 
@@ -27,11 +28,19 @@ export default function ApplicantCard({
   index,
   onChange,
   onRemove,
+  onSetPrimary,
   canRemove,
 }: ApplicantCardProps) {
   return (
     <ApplicantCardContainer>
       <h2>Applicant {index + 1}</h2>
+      <label>
+        <input
+          type="checkbox"
+          checked={applicant.isPrimary}
+          onChange={() => onSetPrimary(index)}
+        />
+      </label>
       <ApplicantCardContent>
         <FormInput
           label="First Name"

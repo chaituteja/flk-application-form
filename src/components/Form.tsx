@@ -50,6 +50,15 @@ export default function Form() {
     });
   }
 
+  function handlePrimaryApplicant(index: number) {
+    setApplicants((prev) =>
+      prev.map((applicant, i) => ({
+        ...applicant,
+        isPrimary: i === index,
+      }))
+    );
+  }
+
   return (
     <form onSubmit={handleSubmit}>
       {applicants.map((applicant, index) => (
@@ -59,6 +68,7 @@ export default function Form() {
           index={index}
           onChange={handleChange}
           onRemove={handleRemoveApplicant}
+          onSetPrimary={handlePrimaryApplicant}
           canRemove={applicants.length > 1}
         />
       ))}
