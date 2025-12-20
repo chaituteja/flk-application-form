@@ -1,4 +1,4 @@
-import type { Applicant } from "../types/types";
+import type { Applicant, ApplicantErrors } from "../types/types";
 import Button from "./Button";
 import FormInput from "./FormInput";
 import styled from "styled-components";
@@ -10,6 +10,7 @@ type ApplicantCardProps = {
   onRemove: (index: number) => void;
   onSetPrimary: (index: number) => void;
   canRemove: boolean;
+  errors?: ApplicantErrors;
 };
 
 const ApplicantCardContainer = styled.div`
@@ -30,6 +31,7 @@ export default function ApplicantCard({
   onRemove,
   onSetPrimary,
   canRemove,
+  errors,
 }: ApplicantCardProps) {
   return (
     <ApplicantCardContainer>
@@ -48,6 +50,7 @@ export default function ApplicantCard({
           value={applicant.firstName}
           onChange={(value) => onChange(index, "firstName", value)}
           placeholder="Enter First Name"
+          error={errors?.firstName}
         />
         <FormInput
           label="Last Name"
@@ -55,6 +58,7 @@ export default function ApplicantCard({
           value={applicant.lastName}
           onChange={(value) => onChange(index, "lastName", value)}
           placeholder="Enter Last Name"
+          error={errors?.lastName}
         />
         <FormInput
           label="Mobile Number"
@@ -62,6 +66,7 @@ export default function ApplicantCard({
           value={applicant.mobile}
           onChange={(value) => onChange(index, "mobile", value)}
           placeholder="Enter Mobile Number"
+          error={errors?.mobile}
         />
         <FormInput
           label="Email"
@@ -69,6 +74,7 @@ export default function ApplicantCard({
           value={applicant.email}
           onChange={(value) => onChange(index, "email", value)}
           placeholder="Enter Email"
+          error={errors?.email}
         />
       </ApplicantCardContent>
       {canRemove && (

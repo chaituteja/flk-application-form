@@ -1,7 +1,7 @@
 import { useState } from "react";
 import ApplicantCard from "./ApplicantCard";
 import Button from "./Button";
-import type { Applicant } from "../types/types";
+import type { ApplicantErrors, Applicant } from "../types/types";
 
 function createApplicant(isPrimary = false): Applicant {
   return {
@@ -18,9 +18,29 @@ export default function Form() {
     createApplicant(true),
   ]);
 
-  function handleSubmit() {
-    console.log("hell");
+  const [errors, setErrors] = useState<ApplicantErrors[]>([]);
+
+  function validateApplicant(applicant: Applicant): ApplicantErrors {
+    const errors: ApplicantErrors = {};
+
+    if (!applicant.firstName.trim()) {
+      errors.firstName = "First name is required";
+    }
+    if (!applicant.lastName.trim()) {
+      errors.lastName = "Last name is required";
+    }
+    if (!applicant.mobile.trim()) {
+      errors.mobile = "Mobile number is required";
+    }
+    if (!applicant.email.trim()) {
+      errors.email = "Email is required";
+    } else if (!/\S+@\S+\.\S+/.test(applicant.email)) {
+      errors.email = "Email is not valid";
+    }
+
+    return errors;
   }
+
   function handleChange(index: number, field: keyof Applicant, value: string) {
     setApplicants((prev) =>
       prev.map((applicant, i) =>
@@ -59,6 +79,17 @@ export default function Form() {
     );
   }
 
+  function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const validationResults = applicants.map(validateApplicant);
+    setErrors(validationResults);
+    const hasErrors = validationResults.some(
+      (error) => Object.keys(error).length > 0
+    );
+    if (hasErrors) return;
+    console.log("Form submitted", applicants);
+  }
+
   return (
     <form onSubmit={handleSubmit}>
       {applicants.map((applicant, index) => (
@@ -70,13 +101,16 @@ export default function Form() {
           onRemove={handleRemoveApplicant}
           onSetPrimary={handlePrimaryApplicant}
           canRemove={applicants.length > 1}
+          errors={errors[index]}
         />
       ))}
 
       <Button variant="primary" type="button" onClick={handleAddApplicant}>
         Add Applicant
       </Button>
-      <Button variant="primary">Submit</Button>
+      <Button variant="primary" type="submit">
+        Submit
+      </Button>
     </form>
   );
 }
