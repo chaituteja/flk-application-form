@@ -5,3 +5,10 @@ export type Applicant = {
   email: string;
   isPrimary: boolean;
 };
+
+export type ApplicantErrors = {
+  firstName?: string;
+  lastName?: string;
+  mobile?: string;
+  email?: string;
+};
