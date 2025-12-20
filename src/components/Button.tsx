@@ -1,7 +1,7 @@
 import styled from "styled-components";
 
 type ButtonVariant = "primary" | "secondary";
-interface ButtonProps {
+interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: ButtonVariant;
   onClick?: (event: React.MouseEvent<HTMLButtonElement>) => void;
   children: React.ReactNode;
