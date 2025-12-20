@@ -3,16 +3,20 @@ import ApplicantCard from "./ApplicantCard";
 import Button from "./Button";
 import type { Applicant } from "../types/types";
 
-const intialApplicant = {
-  firstName: "",
-  lastName: "",
-  mobile: "",
-  email: "",
-  isPrimary: true,
-};
+function createApplicant(isPrimary = false): Applicant {
+  return {
+    firstName: "",
+    lastName: "",
+    mobile: "",
+    email: "",
+    isPrimary: isPrimary,
+  };
+}
 
 export default function Form() {
-  const [applicants, setApplicants] = useState<Applicant[]>([intialApplicant]);
+  const [applicants, setApplicants] = useState<Applicant[]>([
+    createApplicant(true),
+  ]);
 
   function handleSubmit() {
     console.log("hell");
@@ -25,7 +29,10 @@ export default function Form() {
     );
   }
 
-  function AddApplicant() {}
+  function handleAddApplicant() {
+    setApplicants((prev) => [...prev, createApplicant(false)]);
+  }
+
   return (
     <form onSubmit={handleSubmit}>
       {applicants.map((applicant, index) => (
@@ -37,7 +44,10 @@ export default function Form() {
         />
       ))}
 
-      <Button variant="primary" onClick={AddApplicant}>
+      <Button variant="primary" type="button" onClick={handleAddApplicant}>
+        Add Applicant
+      </Button>
+      <Button variant="primary" type="button" onClick={handleAddApplicant}>
         Add Applicant
       </Button>
       <Button variant="primary">Submit</Button>
