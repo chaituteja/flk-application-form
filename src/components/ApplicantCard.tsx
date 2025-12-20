@@ -21,7 +21,7 @@ const ApplicantCardContainer = styled.div`
 const ApplicantCardContent = styled.div`
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 40px;
+  gap: 20px;
 `;
 
 export default function ApplicantCard({
@@ -45,7 +45,7 @@ export default function ApplicantCard({
       </label>
       <ApplicantCardContent>
         <FormInput
-          label="First Name"
+          label="First Name*"
           name="firstName"
           value={applicant.firstName}
           onChange={(value) => onChange(index, "firstName", value)}
@@ -53,7 +53,7 @@ export default function ApplicantCard({
           error={errors?.firstName}
         />
         <FormInput
-          label="Last Name"
+          label="Last Name*"
           name="lastName"
           value={applicant.lastName}
           onChange={(value) => onChange(index, "lastName", value)}
@@ -61,7 +61,7 @@ export default function ApplicantCard({
           error={errors?.lastName}
         />
         <FormInput
-          label="Mobile Number"
+          label="Mobile Number*"
           name="mobile"
           value={applicant.mobile}
           onChange={(value) => onChange(index, "mobile", value)}
@@ -69,7 +69,7 @@ export default function ApplicantCard({
           error={errors?.mobile}
         />
         <FormInput
-          label="Email"
+          label="Email*"
           name="email"
           value={applicant.email}
           onChange={(value) => onChange(index, "email", value)}

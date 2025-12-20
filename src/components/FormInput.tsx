@@ -34,6 +34,13 @@ const Label = styled.label`
   font-weight: 500;
 `;
 
+const Error = styled.span`
+  color: red;
+  font-size: 12px;
+  min-height: 14px;
+  margin-top: 5px;
+`;
+
 export default function FormInput({
   label,
   name,
@@ -54,7 +61,7 @@ export default function FormInput({
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
       />
-      {error && <p>{error}</p>}
+      <Error>{error}</Error>
     </Container>
   );
 }
