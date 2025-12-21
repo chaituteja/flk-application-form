@@ -1,3 +1,4 @@
+import Button from "../components/Button";
 import type { Applicant } from "../types/types";
 import styled from "styled-components";
 
@@ -5,7 +6,7 @@ const Container = styled.div`
   padding: 1rem;
   border: 1px solid #ccc;
   border-radius: 4px;
-  margin-top: 1rem;
+  margin: 1rem 0;
   background-color: #f9f9f9;
 `;
 const ContainerHeader = styled.h3`
@@ -23,12 +24,14 @@ const Field = styled.p`
 
 interface SummaryPageProps {
   data: Applicant[];
+  onBack: () => void;
 }
 
-export default function SummaryPage({ data }: SummaryPageProps) {
+export default function SummaryPage({ data, onBack }: SummaryPageProps) {
   return (
     <div>
-      <h1>Application Information</h1>
+      <h1>Form submitted successfully</h1>
+      <p>Applicants information</p>
       {data &&
         data.map((applicant, i) => (
           <Container key={i}>
@@ -49,6 +52,9 @@ export default function SummaryPage({ data }: SummaryPageProps) {
             </Field>
           </Container>
         ))}
+      <Button $variant="primary" type="button" onClick={onBack}>
+        Back
+      </Button>
     </div>
   );
 }
