@@ -1,7 +1,11 @@
 import { useState } from "react";
-import ApplicantCard from "./ApplicantCard";
-import Button from "./Button";
+import ApplicantCard from "../components/ApplicantCard";
+import Button from "../components/Button";
 import type { ApplicantErrors, Applicant } from "../types/types";
+
+interface FormPageProps {
+  onSubmit: (applicants: Applicant[]) => void;
+}
 
 function createApplicant(isPrimary = false): Applicant {
   return {
@@ -13,7 +17,7 @@ function createApplicant(isPrimary = false): Applicant {
   };
 }
 
-export default function Form() {
+export default function FormPage({ onSubmit }: FormPageProps) {
   const [applicants, setApplicants] = useState<Applicant[]>([
     createApplicant(true),
   ]);
@@ -87,7 +91,8 @@ export default function Form() {
       (error) => Object.keys(error).length > 0
     );
     if (hasErrors) return;
-    console.log("Form submitted", applicants);
+    onSubmit(applicants);
+    // console.log("Form submitted", applicants);
   }
 
   return (
