@@ -36,8 +36,8 @@ const Label = styled.label`
 
 const Error = styled.span`
   color: red;
-  font-size: 12px;
-  min-height: 14px;
+  font-size: 14px;
+  min-height: 20px;
   margin-top: 5px;
 `;
 
