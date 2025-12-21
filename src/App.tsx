@@ -1,5 +1,4 @@
 import { useState } from "react";
-import "./App.css";
 import type { Applicant, Page } from "./types/types";
 import FormPage from "./pages/FormPage";
 import SummaryPage from "./pages/SummaryPage";
