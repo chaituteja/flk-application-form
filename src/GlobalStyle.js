@@ -14,10 +14,12 @@ const GlobalStyle = createGlobalStyle`
 
   h1 {
     font-size: 2.5rem;
+    text-align: center;
   }
 
-  h2 {
-    font-size: 2rem;
+  p {
+    font-size: 1rem;
+    text-align: center;
   }
 
 `;
