@@ -1,20 +1,39 @@
-import styled from "styled-components";
-
-type ButtonVariant = "primary" | "secondary";
+import styled, { css } from "styled-components";
+type ButtonVariant = "primary" | "danger";
 interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: ButtonVariant;
   children: React.ReactNode;
 }
 
 const Button = styled.button<ButtonProps>`
-  background-color: ${(props) =>
-    props.variant === "primary" ? "#1561BB" : "white"};
-  color: ${(props) => (props.variant === "primary" ? "white" : "black")};
+  color: white;
   padding: 10px 20px;
   border-radius: 5px;
-  border: 2px solid #1561bb;
+  border: 2px solid;
   font-size: 16px;
   cursor: pointer;
+
+  ${(props) =>
+    props.variant === "primary" &&
+    css`
+      background-color: #1561bb;
+      border-color: #1561bb;
+      &:hover {
+        background-color: #0f4fa1;
+        border-color: #0f4fa1;
+      }
+    `}
+
+  ${(props) =>
+    props.variant === "danger" &&
+    css`
+      background-color: #dc3545;
+      border-color: #dc3545;
+      &:hover {
+        background-color: #c82333;
+        border-color: #c82333;
+      }
+    `}
 `;
 
 export default Button;
