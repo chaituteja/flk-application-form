@@ -1,5 +1,6 @@
 import type { Applicant, ApplicantErrors } from "../types/types";
 import Button from "./Button";
+import FormCheckbox from "./FormCheckbox";
 import FormInput from "./FormInput";
 import styled from "styled-components";
 
@@ -22,6 +23,16 @@ const ApplicantCardContent = styled.div`
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 20px;
+  margin-bottom: 20px;
+`;
+
+const ApplicantCardHeader = styled.h2`
+  font-size: 1.6rem;
+  font-weight: 600;
+  margin-top: 1rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid #eee;
 `;
 
 export default function ApplicantCard({
@@ -35,14 +46,7 @@ export default function ApplicantCard({
 }: ApplicantCardProps) {
   return (
     <ApplicantCardContainer>
-      <h2>Applicant {index + 1}</h2>
-      <label>
-        <input
-          type="checkbox"
-          checked={applicant.isPrimary}
-          onChange={() => onSetPrimary(index)}
-        />
-      </label>
+      <ApplicantCardHeader>Applicant {index + 1}</ApplicantCardHeader>
       <ApplicantCardContent>
         <FormInput
           label="First Name*"
@@ -75,6 +79,11 @@ export default function ApplicantCard({
           onChange={(value) => onChange(index, "email", value)}
           placeholder="Enter Email"
           error={errors?.email}
+        />
+        <FormCheckbox
+          label="Primary Applicant"
+          checked={applicant.isPrimary}
+          onChange={() => onSetPrimary(index)}
         />
       </ApplicantCardContent>
       {canRemove && (
