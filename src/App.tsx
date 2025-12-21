@@ -16,12 +16,12 @@ function App() {
   }
 
   return (
-    <>
+    <main>
       {page === "form" && <FormPage onSubmit={handleFormSubmit} />}
       {page === "summary" && submittedFormData && (
         <SummaryPage data={submittedFormData} />
       )}
-    </>
+    </main>
   );
 }
 
