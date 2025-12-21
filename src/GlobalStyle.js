@@ -4,12 +4,16 @@ const GlobalStyle = createGlobalStyle`
   body {
     margin: 0;  
     box-sizing: border-box;
-    font-family: sans-serif;
+    font-family: system-ui, sans-serif;
     background-color: #f7f7f7;
+  }
+  input, button {
+    font-family: inherit;
   }
   main {
     max-width: 48rem;
     margin-inline: auto;
+    padding: 0 20px;
   }
 
   h1 {
