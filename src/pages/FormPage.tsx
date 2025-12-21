@@ -92,30 +92,33 @@ export default function FormPage({ onSubmit }: FormPageProps) {
     );
     if (hasErrors) return;
     onSubmit(applicants);
-    // console.log("Form submitted", applicants);
   }
 
   return (
-    <form onSubmit={handleSubmit}>
-      {applicants.map((applicant, index) => (
-        <ApplicantCard
-          key={index}
-          applicant={applicant}
-          index={index}
-          onChange={handleChange}
-          onRemove={handleRemoveApplicant}
-          onSetPrimary={handlePrimaryApplicant}
-          canRemove={applicants.length > 1}
-          errors={errors[index]}
-        />
-      ))}
+    <>
+      <h1>Applicant Information</h1>
+      <p>Please enter the details for each applicant</p>
+      <form onSubmit={handleSubmit}>
+        {applicants.map((applicant, index) => (
+          <ApplicantCard
+            key={index}
+            applicant={applicant}
+            index={index}
+            onChange={handleChange}
+            onRemove={handleRemoveApplicant}
+            onSetPrimary={handlePrimaryApplicant}
+            canRemove={applicants.length > 1}
+            errors={errors[index]}
+          />
+        ))}
 
-      <Button variant="primary" type="button" onClick={handleAddApplicant}>
-        Add Applicant
-      </Button>
-      <Button variant="primary" type="submit">
-        Submit
-      </Button>
-    </form>
+        <Button variant="primary" type="button" onClick={handleAddApplicant}>
+          Add Applicant
+        </Button>
+        <Button variant="primary" type="submit">
+          Submit
+        </Button>
+      </form>
+    </>
   );
 }
