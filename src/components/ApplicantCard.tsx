@@ -1,3 +1,4 @@
+import { Trash2 } from "lucide-react";
 import type { Applicant, ApplicantErrors } from "../types/types";
 import Button from "./Button";
 import FormCheckbox from "./FormCheckbox";
@@ -89,7 +90,7 @@ export default function ApplicantCard({
       </ApplicantCardContent>
       {canRemove && (
         <Button $variant="danger" type="button" onClick={() => onRemove(index)}>
-          Remove
+          <Trash2 size={16} /> Remove
         </Button>
       )}
     </ApplicantCardContainer>

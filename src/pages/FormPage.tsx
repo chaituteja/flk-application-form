@@ -3,6 +3,7 @@ import ApplicantCard from "../components/ApplicantCard";
 import Button from "../components/Button";
 import type { ApplicantErrors, Applicant } from "../types/types";
 import { FormFooter } from "./FormPage.styles";
+import { Plus } from "lucide-react";
 
 interface FormPageProps {
   onSubmit: (applicants: Applicant[]) => void;
@@ -115,7 +116,7 @@ export default function FormPage({ onSubmit }: FormPageProps) {
 
         <FormFooter>
           <Button $variant="primary" type="button" onClick={handleAddApplicant}>
-            Add Applicant
+            <Plus size={22} /> Add Applicant
           </Button>
           <Button $variant="primary" type="submit">
             Submit

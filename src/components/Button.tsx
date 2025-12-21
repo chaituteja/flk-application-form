@@ -6,11 +6,15 @@ interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
 }
 
 const Button = styled.button<ButtonProps>`
+  display: flex;
+  align-items: center;
+  gap: 3px;
   color: white;
-  padding: 10px 20px;
+  padding: 8px 14px;
   border-radius: 5px;
   border: 2px solid;
   font-size: 16px;
+  line-height: 20px;
   cursor: pointer;
   ${({ $variant }) =>
     $variant === "primary" &&
