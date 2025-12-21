@@ -1,3 +1,5 @@
+export type Page = "form" | "summary";
+
 export type Applicant = {
   firstName: string;
   lastName: string;
