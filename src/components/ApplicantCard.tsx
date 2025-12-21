@@ -17,6 +17,7 @@ type ApplicantCardProps = {
 const ApplicantCardContainer = styled.div`
   background-color: white;
   padding: 20px;
+  margin: 20px 0;
 `;
 
 const ApplicantCardContent = styled.div`
@@ -87,8 +88,8 @@ export default function ApplicantCard({
         />
       </ApplicantCardContent>
       {canRemove && (
-        <Button variant="primary" type="button" onClick={() => onRemove(index)}>
-          Remove Applicant
+        <Button variant="danger" type="button" onClick={() => onRemove(index)}>
+          Remove
         </Button>
       )}
     </ApplicantCardContainer>
