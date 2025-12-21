@@ -19,13 +19,17 @@ const ApplicantCardContainer = styled.div`
   background-color: white;
   padding: 20px;
   margin: 20px 0;
+  border-radius: 5px;
 `;
 
 const ApplicantCardContent = styled.div`
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: 1fr;
   gap: 20px;
   margin-bottom: 20px;
+  @media (min-width: 768px) {
+    grid-template-columns: repeat(2, 1fr);
+  }
 `;
 
 const ApplicantCardHeader = styled.h2`
