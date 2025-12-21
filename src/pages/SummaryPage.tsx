@@ -15,7 +15,7 @@ const ContainerHeader = styled.h3`
 `;
 
 const Field = styled.p`
-  font-size: 1rem;
+  text-align: left;
   strong {
     margin-right: 0.5rem;
   }
@@ -28,6 +28,7 @@ interface SummaryPageProps {
 export default function SummaryPage({ data }: SummaryPageProps) {
   return (
     <div>
+      <h1>Application Information</h1>
       {data &&
         data.map((applicant, i) => (
           <Container key={i}>
