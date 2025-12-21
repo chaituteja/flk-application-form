@@ -2,6 +2,7 @@ import { useState } from "react";
 import ApplicantCard from "../components/ApplicantCard";
 import Button from "../components/Button";
 import type { ApplicantErrors, Applicant } from "../types/types";
+import { FormFooter } from "./FormPage.styles";
 
 interface FormPageProps {
   onSubmit: (applicants: Applicant[]) => void;
@@ -112,12 +113,14 @@ export default function FormPage({ onSubmit }: FormPageProps) {
           />
         ))}
 
-        <Button variant="primary" type="button" onClick={handleAddApplicant}>
-          Add Applicant
-        </Button>
-        <Button variant="primary" type="submit">
-          Submit
-        </Button>
+        <FormFooter>
+          <Button variant="primary" type="button" onClick={handleAddApplicant}>
+            Add Applicant
+          </Button>
+          <Button variant="primary" type="submit">
+            Submit
+          </Button>
+        </FormFooter>
       </form>
     </>
   );
