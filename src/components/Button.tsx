@@ -1,7 +1,7 @@
 import styled, { css } from "styled-components";
 type ButtonVariant = "primary" | "danger";
 interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
-  variant?: ButtonVariant;
+  $variant?: ButtonVariant;
   children: React.ReactNode;
 }
 
@@ -12,9 +12,8 @@ const Button = styled.button<ButtonProps>`
   border: 2px solid;
   font-size: 16px;
   cursor: pointer;
-
-  ${(props) =>
-    props.variant === "primary" &&
+  ${({ $variant }) =>
+    $variant === "primary" &&
     css`
       background-color: #1561bb;
       border-color: #1561bb;
@@ -24,8 +23,8 @@ const Button = styled.button<ButtonProps>`
       }
     `}
 
-  ${(props) =>
-    props.variant === "danger" &&
+  ${({ $variant }) =>
+    $variant === "danger" &&
     css`
       background-color: #dc3545;
       border-color: #dc3545;

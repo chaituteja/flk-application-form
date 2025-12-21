@@ -114,10 +114,10 @@ export default function FormPage({ onSubmit }: FormPageProps) {
         ))}
 
         <FormFooter>
-          <Button variant="primary" type="button" onClick={handleAddApplicant}>
+          <Button $variant="primary" type="button" onClick={handleAddApplicant}>
             Add Applicant
           </Button>
-          <Button variant="primary" type="submit">
+          <Button $variant="primary" type="submit">
             Submit
           </Button>
         </FormFooter>

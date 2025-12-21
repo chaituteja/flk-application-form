@@ -88,7 +88,7 @@ export default function ApplicantCard({
         />
       </ApplicantCardContent>
       {canRemove && (
-        <Button variant="danger" type="button" onClick={() => onRemove(index)}>
+        <Button $variant="danger" type="button" onClick={() => onRemove(index)}>
           Remove
         </Button>
       )}
