@@ -53,7 +53,7 @@ export default function SummaryPage({ data, onBack }: SummaryPageProps) {
           </Container>
         ))}
       <Button $variant="primary" type="button" onClick={onBack}>
-        Back
+        New Form
       </Button>
     </div>
   );

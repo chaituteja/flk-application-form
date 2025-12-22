@@ -1,7 +1,7 @@
 import styled, { css } from "styled-components";
 type ButtonVariant = "primary" | "danger";
 interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
-  $variant?: ButtonVariant;
+  $variant: ButtonVariant;
   children: React.ReactNode;
 }
 
