@@ -56,6 +56,7 @@ export default function ApplicantCard({
       <ApplicantCardContent>
         <FormInput
           label="First Name*"
+          id={"applicant" + index + " firstName"}
           name="firstName"
           value={applicant.firstName}
           onChange={(value) => onChange(index, "firstName", value)}
@@ -64,6 +65,7 @@ export default function ApplicantCard({
         />
         <FormInput
           label="Last Name*"
+          id={"applicant" + index + " lastName"}
           name="lastName"
           value={applicant.lastName}
           onChange={(value) => onChange(index, "lastName", value)}
@@ -72,6 +74,7 @@ export default function ApplicantCard({
         />
         <FormInput
           label="Mobile Number*"
+          id={"applicant" + index + " mobile"}
           name="mobile"
           value={applicant.mobile}
           onChange={(value) => onChange(index, "mobile", value)}
@@ -80,6 +83,7 @@ export default function ApplicantCard({
         />
         <FormInput
           label="Email*"
+          id={"applicant" + index + " email"}
           name="email"
           value={applicant.email}
           onChange={(value) => onChange(index, "email", value)}

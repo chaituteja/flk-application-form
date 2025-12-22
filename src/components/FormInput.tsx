@@ -3,6 +3,7 @@ import styled from "styled-components";
 interface FormInputProps {
   label: string;
   name: string;
+  id: string;
   type?: string;
   value: string;
   error?: string;
@@ -43,6 +44,7 @@ const Error = styled.span`
 
 export default function FormInput({
   label,
+  id,
   name,
   type = "text",
   value,
@@ -52,9 +54,9 @@ export default function FormInput({
 }: FormInputProps) {
   return (
     <Container>
-      <Label htmlFor={name}>{label}</Label>
+      <Label htmlFor={id}>{label}</Label>
       <Input
-        id={name}
+        id={id}
         name={name}
         type={type}
         value={value}
