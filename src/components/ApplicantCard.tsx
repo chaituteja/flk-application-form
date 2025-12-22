@@ -92,6 +92,7 @@ export default function ApplicantCard({
         />
         <FormCheckbox
           label="Primary Applicant"
+          id={"applicant" + index + " primary"}
           checked={applicant.isPrimary}
           onChange={() => onSetPrimary(index)}
         />

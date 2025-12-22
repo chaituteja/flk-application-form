@@ -2,6 +2,7 @@ import styled from "styled-components";
 
 interface FormCheckboxProps {
   label: string;
+  id: string;
   checked: boolean;
   onChange: () => void;
 }
@@ -44,12 +45,18 @@ const Checkmark = styled.div`
 
 export default function FormCheckbox({
   label,
+  id,
   onChange,
   checked,
 }: FormCheckboxProps) {
   return (
-    <Label>
-      <Input checked={checked} onChange={onChange} type="checkbox"></Input>
+    <Label htmlFor={id}>
+      <Input
+        id={id}
+        checked={checked}
+        onChange={onChange}
+        type="checkbox"
+      ></Input>
       <StyledCheckbox checked={checked}>
         {checked && <Checkmark />}
       </StyledCheckbox>
