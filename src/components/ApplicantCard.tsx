@@ -51,7 +51,7 @@ export default function ApplicantCard({
   errors,
 }: ApplicantCardProps) {
   return (
-    <ApplicantCardContainer>
+    <ApplicantCardContainer data-testid={"applicant-card-" + index}>
       <ApplicantCardHeader>Applicant {index + 1}</ApplicantCardHeader>
       <ApplicantCardContent>
         <FormInput
